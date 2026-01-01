@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoviePac - Stream Movies & TV Shows</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e50914;
+            --primary-dark: #b20710;
+            --secondary: #221f1f;
+            --light-bg: #141414;
+            --dark-bg: #0a0a0a;
+            --text-light: #ffffff;
+            --text-gray: #999999;
+            --card-bg: #1a1a1a;
+            --hover-bg: #2a2a2a;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            color: var(--text-light);
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            width: 250px;
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .section {
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1925&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Movie Cards */
+        .movies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .movie-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            background-color: var(--hover-bg);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .movie-info {
+            padding: 1rem;
+        }
+
+        .movie-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            color: #ffc107;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .favorite-btn:hover {
+            background-color: var(--primary);
+        }
+
+        .favorite-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Movie Detail Screen */
+        .movie-detail {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-poster {
+            width: 300px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .detail-info {
+            flex: 1;
+        }
+
+        .detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .detail-year, .detail-runtime {
+            color: var(--text-gray);
+        }
+
+        .detail-rating {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .detail-description {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .video-container {
+            width: 100%;
+            background-color: #000;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 500px;
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem;
+            background-color: var(--card-bg);
+        }
+
+        .video-control-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .video-control-btn:hover {
+            color: var(--primary);
+        }
+
+        .download-options {
+            display: none;
+            position: absolute;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            min-width: 150px;
+        }
+
+        .download-option {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        .download-option:hover {
+            background-color: var(--hover-bg);
+        }
+
+        /* Search Screen */
+        .search-screen {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-results {
+            margin-top: 2rem;
+        }
+
+        /* Auth Screens */
+        .auth-screen {
+            display: none;
+            max-width: 500px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .error-message {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-gray);
+        }
+
+        .auth-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Favorites Screen */
+        .favorites-screen {
+            display: none;
+            padding: 2rem;
+        }
+
+        /* Profile Screen */
+        .profile-screen {
+            display: none;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: var(--text-gray);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--secondary);
+            padding: 0.8rem;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-icons {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-gray);
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .nav-icon i {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .nav-icon.active {
+            color: var(--primary);
+        }
+
+        .nav-icon:hover {
+            color: var(--text-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+            }
+            
+            .detail-poster {
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .video-player {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .user-actions .btn {
+                display: none;
+            }
+            
+            .bottom-nav {
+                display: block;
+            }
+            
+            .hero {
+                padding: 0 2rem;
+                height: 60vh;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .movies-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            
+            .movie-poster {
+                height: 220px;
+            }
+            
+            .video-player {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 50vh;
+                padding: 0 1rem;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .search-input {
+                width: 150px;
+            }
+            
+            .search-input:focus {
+                width: 180px;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loader-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Category Filter */
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1.2rem;
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 20px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .category-btn.active {
+            background-color: var(--primary);
+        }
+
+        .category-btn:hover {
+            background-color: var(--hover-bg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo">
+            <i class="fas fa-film"></i> MoviePac
+        </a>
+        
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-screen="home">Home</a>
+            <a href="#" class="nav-link" data-screen="movies">Movies</a>
+            <a href="#" class="nav-link" data-screen="series">Series</a>
+            <a href="#" class="nav-link" data-screen="new">New Releases</a>
+        </div>
+        
+        <div class="user-actions">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search movies...">
+            </div>
+            <button class="btn btn-outline" id="login-btn">Log In</button>
+            <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Unlimited Movies, TV Shows, and More</h1>
+                    <p class="hero-description">Watch anywhere. Stream or download. New content added weekly.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Watching
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section class="section">
+                <div class="category-filter" id="category-filter">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Featured Movies -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Movies</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="movies-container" id="featured-movies">
+                    <!-- Movies will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Trending Now -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Trending Now</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="movies-container" id="trending-movies">
+                    <!-- Movies will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- New Releases -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">New Releases</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="movies-container" id="new-releases">
+                    <!-- Movies will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Movie Detail Screen -->
+        <div id="movie-detail-screen" class="movie-detail">
+            <!-- Movie details will be populated by JavaScript -->
+        </div>
+
+        <!-- Search Screen -->
+        <div id="search-screen" class="search-screen">
+            <h1 class="section-title">Search Movies & TV Shows</h1>
+            <div class="search-container" style="width: 100%; margin: 2rem 0;">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="main-search-input" placeholder="Search for movies, series, genres..." style="width: 100%; padding-left: 3rem;">
+            </div>
+            <div class="search-results">
+                <div class="movies-container" id="search-results">
+                    <!-- Search results will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="auth-screen">
+            <h2 class="auth-title">Log In to MoviePac</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email Address</label>
+                    <input type="email" class="form-input" id="login-email" placeholder="Enter your email" required>
+                    <div class="error-message" id="login-email-error">Please enter a valid email address</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input type="password" class="form-input" id="login-password" placeholder="Enter your password" required>
+                    <div class="error-message" id="login-password-error">Password must be at least 6 characters</div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" class="auth-link" id="go-to-signup">Sign Up</a></p>
+            </div>
+        </div>
+
+        <!-- Signup Screen -->
+        <div id="signup-screen" class="auth-screen">
+            <h2 class="auth-title">Join MoviePac Today</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label class="form-label" for="signup-name">Full Name</label>
+                    <input type="text" class="form-input" id="signup-name" placeholder="Enter your full name" required>
+                    <div class="error-message" id="signup-name-error">Please enter your name</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-email">Email Address</label>
+                    <input type="email" class="form-input" id="signup-email" placeholder="Enter your email" required>
+                    <div class="error-message" id="signup-email-error">Please enter a valid email address</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-password">Password</label>
+                    <input type="password" class="form-input" id="signup-password" placeholder="Create a password" required>
+                    <div class="error-message" id="signup-password-error">Password must be at least 6 characters</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-confirm">Confirm Password</label>
+                    <input type="password" class="form-input" id="signup-confirm" placeholder="Confirm your password" required>
+                    <div class="error-message" id="signup-confirm-error">Passwords do not match</div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#" class="auth-link" id="go-to-login">Log In</a></p>
+            </div>
+        </div>
+
+        <!-- Favorites Screen -->
+        <div id="favorites-screen" class="favorites-screen">
+            <div class="section-header">
+                <h2 class="section-title">My Favorites</h2>
+            </div>
+            <div class="movies-container" id="favorites-container">
+                <!-- Favorites will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="profile-screen">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h2 id="profile-name">User Name</h2>
+                    <p id="profile-email">user@example.com</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-bottom: 1.5rem;">Account Settings</h3>
+            
+            <form id="profile-form">
+                <div class="form-group">
+                    <label class="form-label" for="profile-name-input">Full Name</label>
+                    <input type="text" class="form-input" id="profile-name-input" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="profile-email-input">Email Address</label>
+                    <input type="email" class="form-input" id="profile-email-input" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="profile-password">New Password (leave blank to keep current)</label>
+                    <input type="password" class="form-input" id="profile-password" placeholder="Enter new password">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+            
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <button class="btn btn-outline" id="logout-btn" style="width: 100%;">
+                    <i class="fas fa-sign-out-alt"></i> Log Out
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loader" id="loader">
+            <div class="loader-spinner"></div>
+            <p>Loading content...</p>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <div class="nav-icons">
+            <a href="#" class="nav-icon active" data-screen="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-icon" data-screen="search">
+                <i class="fas fa-search"></i>
+                <span>Search</span>
+            </a>
+            <a href="#" class="nav-icon" data-screen="favorites">
+                <i class="fas fa-heart"></i>
+                <span>Favorites</span>
+            </a>
+            <a href="#" class="nav-icon" data-screen="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notification-text">Notification message</span>
+    </div>
+
+    <script>
+        // Movie Data
+        const movies = [
+            {
+                id: 1,
+                title: "The Last Adventure",
+                year: 2023,
+                rating: 8.5,
+                genre: ["Action", "Adventure"],
+                description: "A group of explorers embarks on a dangerous journey to discover a lost civilization in the depths of the Amazon rainforest.",
+                poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: true,
+                trending: true,
+                newRelease: true,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+            },
+            {
+                id: 2,
+                title: "Midnight in Paris",
+                year: 2023,
+                rating: 7.8,
+                genre: ["Romantic", "Drama"],
+                description: "A nostalgic screenwriter finds himself mysteriously going back to the 1920s every day at midnight in Paris.",
+                poster: "https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: true,
+                trending: false,
+                newRelease: true,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+            },
+            {
+                id: 3,
+                title: "Space Odyssey",
+                year: 2023,
+                rating: 9.1,
+                genre: ["Sci-Fi", "Adventure"],
+                description: "In the year 2150, a crew of astronauts embarks on a mission to colonize a newly discovered habitable exoplanet.",
+                poster: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: true,
+                trending: true,
+                newRelease: false,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+            },
+            {
+                id: 4,
+                title: "The Hidden Truth",
+                year: 2022,
+                rating: 8.2,
+                genre: ["Thriller", "Mystery"],
+                description: "A journalist uncovers a conspiracy that threatens to expose the darkest secrets of a powerful corporation.",
+                poster: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: false,
+                trending: true,
+                newRelease: false,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+            },
+            {
+                id: 5,
+                title: "Winter's Tale",
+                year: 2022,
+                rating: 7.5,
+                genre: ["Drama", "Romantic"],
+                description: "A heartwarming story about love, loss, and redemption set against the backdrop of a small snowy town.",
+                poster: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: false,
+                trending: false,
+                newRelease: false,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+            },
+            {
+                id: 6,
+                title: "Cyber Revolution",
+                year: 2023,
+                rating: 8.7,
+                genre: ["Sci-Fi", "Action"],
+                description: "In a dystopian future, a hacker joins a resistance movement to fight against an oppressive AI regime.",
+                poster: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: true,
+                trending: true,
+                newRelease: true,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
+            },
+            {
+                id: 7,
+                title: "Laugh Out Loud",
+                year: 2023,
+                rating: 7.2,
+                genre: ["Comedy"],
+                description: "A hilarious comedy about a struggling stand-up comedian who accidentally becomes an overnight sensation.",
+                poster: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: false,
+                trending: false,
+                newRelease: true,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+            },
+            {
+                id: 8,
+                title: "Dark Shadows",
+                year: 2022,
+                rating: 8.9,
+                genre: ["Horror", "Thriller"],
+                description: "A family moves into a secluded mansion only to discover it is haunted by malevolent spirits with a dark past.",
+                poster: "https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                featured: false,
+                trending: true,
+                newRelease: false,
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+            }
+        ];
+
+        // Categories
+        const categories = [
+            "All", "Trending", "Top Rated", "New Releases", "Popular", 
+            "Action", "Comedy", "Drama", "Horror", "Romantic", 
+            "Adventure", "Sci-Fi", "Animation", "Thriller", "Mystery"
+        ];
+
+        // App State
+        let currentUser = null;
+        let favorites = JSON.parse(localStorage.getItem('moviepac_favorites')) || [];
+        let currentMovie = null;
+        let currentScreen = 'home';
+
+        // DOM Elements
+        const screens = {
+            home: document.getElementById('home-screen'),
+            movieDetail: document.getElementById('movie-detail-screen'),
+            search: document.getElementById('search-screen'),
+            login: document.getElementById('login-screen'),
+            signup: document.getElementById('signup-screen'),
+            favorites: document.getElementById('favorites-screen'),
+            profile: document.getElementById('profile-screen')
+        };
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const bottomNavIcons = document.querySelectorAll('.nav-icon');
+        const searchInputs = document.querySelectorAll('.search-input');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const goToSignup = document.getElementById('go-to-signup');
+        const goToLogin = document.getElementById('go-to-login');
+        const logoutBtn = document.getElementById('logout-btn');
+        const mainSearchInput = document.getElementById('main-search-input');
+        const categoryFilter = document.getElementById('category-filter');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const loader = document.getElementById('loader');
+
+        // Initialize the app
+        function init() {
+            renderCategories();
+            renderMovies();
+            setupEventListeners();
+            checkAuthStatus();
+            showScreen('home');
+        }
+
+        // Render categories
+        function renderCategories() {
+            categoryFilter.innerHTML = '';
+            categories.forEach(category => {
+                const button = document.createElement('button');
+                button.className = 'category-btn';
+                button.textContent = category;
+                if (category === 'All') button.classList.add('active');
+                button.addEventListener('click', () => filterByCategory(category));
+                categoryFilter.appendChild(button);
+            });
+        }
+
+        // Render movies
+        function renderMovies() {
+            // Featured movies
+            const featuredMoviesContainer = document.getElementById('featured-movies');
+            const trendingMoviesContainer = document.getElementById('trending-movies');
+            const newReleasesContainer = document.getElementById('new-releases');
+            
+            featuredMoviesContainer.innerHTML = '';
+            trendingMoviesContainer.innerHTML = '';
+            newReleasesContainer.innerHTML = '';
+            
+            // Filter movies
+            const featuredMovies = movies.filter(movie => movie.featured);
+            const trendingMovies = movies.filter(movie => movie.trending);
+            const newReleaseMovies = movies.filter(movie => movie.newRelease);
+            
+            // Render featured movies
+            featuredMovies.forEach(movie => {
+                const movieElement = createMovieElement(movie);
+                featuredMoviesContainer.appendChild(movieElement);
+            });
+            
+            // Render trending movies
+            trendingMovies.forEach(movie => {
+                const movieElement = createMovieElement(movie);
+                trendingMoviesContainer.appendChild(movieElement);
+            });
+            
+            // Render new releases
+            newReleaseMovies.forEach(movie => {
+                const movieElement = createMovieElement(movie);
+                newReleasesContainer.appendChild(movieElement);
+            });
+            
+            // Update favorites screen
+            updateFavoritesScreen();
+        }
+
+        // Create movie element
+        function createMovieElement(movie) {
+            const movieElement = document.createElement('div');
+            movieElement.className = 'movie-card';
+            movieElement.dataset.id = movie.id;
+            
+            const isFavorite = favorites.includes(movie.id);
+            
+            movieElement.innerHTML = `
+                <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+                <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-id="${movie.id}">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <div class="movie-info">
+                    <h3 class="movie-title">${movie.title}</h3>
+                    <div class="movie-meta">
+                        <span class="year">${movie.year}</span>
+                        <span class="rating"><i class="fas fa-star"></i> ${movie.rating}</span>
+                    </div>
+                </div>
+            `;
+            
+            // Add click event to show movie details
+            movieElement.addEventListener('click', (e) => {
+                if (!e.target.closest('.favorite-btn')) {
+                    showMovieDetail(movie.id);
+                }
+            });
+            
+            // Add favorite button event
+            const favoriteBtn = movieElement.querySelector('.favorite-btn');
+            favoriteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleFavorite(movie.id);
+            });
+            
+            return movieElement;
+        }
+
+        // Show movie detail
+        function showMovieDetail(movieId) {
+            const movie = movies.find(m => m.id === movieId);
+            if (!movie) return;
+            
+            currentMovie = movie;
+            const isFavorite = favorites.includes(movieId);
+            
+            const detailScreen = screens.movieDetail;
+            detailScreen.innerHTML = `
+                <div class="detail-header">
+                    <img src="${movie.poster}" alt="${movie.title}" class="detail-poster">
+                    <div class="detail-info">
+                        <h1 class="detail-title">${movie.title}</h1>
+                        <div class="detail-meta">
+                            <span class="detail-rating"><i class="fas fa-star"></i> ${movie.rating}/10</span>
+                            <span class="detail-year">${movie.year}</span>
+                            <span class="detail-genre">${movie.genre.join(', ')}</span>
+                        </div>
+                        <p class="detail-description">${movie.description}</p>
+                        <div class="detail-actions">
+                            <button class="btn btn-primary" id="play-btn">
+                                <i class="fas fa-play"></i> Play Now
+                            </button>
+                            <button class="btn btn-outline favorite-detail-btn ${isFavorite ? 'active' : ''}" data-id="${movie.id}">
+                                <i class="fas fa-heart"></i> ${isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
+                            </button>
+                            <div class="download-container" style="position: relative;">
+                                <button class="btn btn-outline" id="download-btn">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                                <div class="download-options" id="download-options">
+                                    <div class="download-option" data-quality="720p">720p HD</div>
+                                    <div class="download-option" data-quality="1080p">1080p Full HD</div>
+                                    <div class="download-option" data-quality="4k">4K Ultra HD</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-container" id="video-container" style="display: none;">
+                    <video class="video-player" id="video-player" controls>
+                        <source src="${movie.videoUrl}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls">
+                        <button class="video-control-btn" id="rewind-btn">
+                            <i class="fas fa-backward"></i> 10s
+                        </button>
+                        <button class="video-control-btn" id="play-pause-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="video-control-btn" id="forward-btn">
+                            <i class="fas fa-forward"></i> 10s
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Setup video controls
+            const playBtn = document.getElementById('play-btn');
+            const videoContainer = document.getElementById('video-container');
+            const videoPlayer = document.getElementById('video-player');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const rewindBtn = document.getElementById('rewind-btn');
+            const forwardBtn = document.getElementById('forward-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const downloadOptions = document.getElementById('download-options');
+            const favoriteDetailBtn = document.querySelector('.favorite-detail-btn');
+            
+            // Play button event
+            playBtn.addEventListener('click', () => {
+                videoContainer.style.display = 'block';
+                videoPlayer.play();
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                playBtn.style.display = 'none';
+            });
+            
+            // Play/pause button event
+            playPauseBtn.addEventListener('click', () => {
+                if (videoPlayer.paused) {
+                    videoPlayer.play();
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    videoPlayer.pause();
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            });
+            
+            // Rewind button event
+            rewindBtn.addEventListener('click', () => {
+                videoPlayer.currentTime -= 10;
+            });
+            
+            // Forward button event
+            forwardBtn.addEventListener('click', () => {
+                videoPlayer.currentTime += 10;
+            });
+            
+            // Download button events
+            downloadBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                downloadOptions.style.display = downloadOptions.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Download option events
+            const downloadOptionsList = document.querySelectorAll('.download-option');
+            downloadOptionsList.forEach(option => {
+                option.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const quality = option.dataset.quality;
+                    showNotification(`Downloading "${movie.title}" in ${quality}...`);
+                    downloadOptions.style.display = 'none';
+                });
+            });
+            
+            // Close download options when clicking elsewhere
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.download-container')) {
+                    downloadOptions.style.display = 'none';
+                }
+            });
+            
+            // Favorite button event
+            favoriteDetailBtn.addEventListener('click', () => {
+                toggleFavorite(movie.id);
+                favoriteDetailBtn.classList.toggle('active');
+                favoriteDetailBtn.innerHTML = favorites.includes(movie.id) 
+                    ? '<i class="fas fa-heart"></i> Remove from Favorites' 
+                    : '<i class="fas fa-heart"></i> Add to Favorites';
+            });
+            
+            showScreen('movieDetail');
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            // Update active category button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === category) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // In a real app, this would filter the movies
+            showNotification(`Filtering by ${category}...`);
+        }
+
+        // Search movies
+        function searchMovies(query) {
+            if (!query.trim()) return;
+            
+            const searchResults = document.getElementById('search-results');
+            searchResults.innerHTML = '';
+            
+            const filteredMovies = movies.filter(movie => 
+                movie.title.toLowerCase().includes(query.toLowerCase()) ||
+                movie.genre.some(genre => genre.toLowerCase().includes(query.toLowerCase()))
+            );
+            
+            if (filteredMovies.length === 0) {
+                searchResults.innerHTML = `<p style="text-align: center; grid-column: 1 / -1; padding: 2rem;">No results found for "${query}"</p>`;
+                return;
+            }
+            
+            filteredMovies.forEach(movie => {
+                const movieElement = createMovieElement(movie);
+                searchResults.appendChild(movieElement);
+            });
+        }
+
+        // Toggle favorite
+        function toggleFavorite(movieId) {
+            if (!currentUser) {
+                showNotification('Please log in to add favorites');
+                showScreen('login');
+                return;
+            }
+            
+            const index = favorites.indexOf(movieId);
+            if (index === -1) {
+                favorites.push(movieId);
+                showNotification('Added to favorites');
+            } else {
+                favorites.splice(index, 1);
+                showNotification('Removed from favorites');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('moviepac_favorites', JSON.stringify(favorites));
+            
+            // Update UI
+            updateFavoriteButtons();
+            updateFavoritesScreen();
+        }
+
+        // Update favorite buttons
+        function updateFavoriteButtons() {
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                const movieId = parseInt(btn.dataset.id);
+                if (favorites.includes(movieId)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Update favorites screen
+        function updateFavoritesScreen() {
+            const favoritesContainer = document.getElementById('favorites-container');
+            favoritesContainer.innerHTML = '';
+            
+            if (favorites.length === 0) {
+                favoritesContainer.innerHTML = `
+                    <div style="text-align: center; grid-column: 1 / -1; padding: 3rem;">
+                        <i class="fas fa-heart" style="font-size: 3rem; color: var(--text-gray); margin-bottom: 1rem;"></i>
+                        <h3>No favorites yet</h3>
+                        <p>Add movies to your favorites by clicking the heart icon</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const favoriteMovies = movies.filter(movie => favorites.includes(movie.id));
+            favoriteMovies.forEach(movie => {
+                const movieElement = createMovieElement(movie);
+                favoritesContainer.appendChild(movieElement);
+            });
+        }
+
+        // Show screen
+        function showScreen(screenName) {
+            // Hide all screens
+            Object.values(screens).forEach(screen => {
+                if (screen) screen.style.display = 'none';
+            });
+            
+            // Update current screen
+            currentScreen = screenName;
+            
+            // Show selected screen
+            if (screens[screenName]) {
+                screens[screenName].style.display = 'block';
+            }
+            
+            // Update navigation
+            updateNavigation(screenName);
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Update navigation
+        function updateNavigation(screenName) {
+            // Update nav links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.screen === screenName) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update bottom nav icons
+            bottomNavIcons.forEach(icon => {
+                icon.classList.remove('active');
+                if (icon.dataset.screen === screenName) {
+                    icon.classList.add('active');
+                }
+            });
+        }
+
+        // Check authentication status
+        function checkAuthStatus() {
+            const user = JSON.parse(localStorage.getItem('moviepac_user'));
+            if (user) {
+                currentUser = user;
+                updateProfileInfo();
+            }
+        }
+
+        // Update profile info
+        function updateProfileInfo() {
+            if (!currentUser) return;
+            
+            document.getElementById('profile-name').textContent = currentUser.name;
+            document.getElementById('profile-email').textContent = currentUser.email;
+            document.getElementById('profile-name-input').value = currentUser.name;
+            document.getElementById('profile-email-input').value = currentUser.email;
+        }
+
+        // Show notification
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show loader
+        function showLoader() {
+            loader.style.display = 'block';
+        }
+
+        // Hide loader
+        function hideLoader() {
+            loader.style.display = 'none';
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showScreen(link.dataset.screen);
+                });
+            });
+            
+            // Bottom navigation icons
+            bottomNavIcons.forEach(icon => {
+                icon.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showScreen(icon.dataset.screen);
+                });
+            });
+            
+            // Search inputs
+            searchInputs.forEach(input => {
+                input.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') {
+                        showScreen('search');
+                        searchMovies(input.value);
+                        mainSearchInput.value = input.value;
+                    }
+                });
+            });
+            
+            // Main search input
+            mainSearchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    searchMovies(mainSearchInput.value);
+                }
+            });
+            
+            // Login button
+            loginBtn.addEventListener('click', () => {
+                showScreen('login');
+            });
+            
+            // Signup button
+            signupBtn.addEventListener('click', () => {
+                showScreen('signup');
+            });
+            
+            // Go to signup link
+            goToSignup.addEventListener('click', (e) => {
+                e.preventDefault();
+                showScreen('signup');
+            });
+            
+            // Go to login link
+            goToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                showScreen('login');
+            });
+            
+            // Logout button
+            logoutBtn.addEventListener('click', () => {
+                currentUser = null;
+                localStorage.removeItem('moviepac_user');
+                showNotification('Logged out successfully');
+                showScreen('home');
+            });
+            
+            // Login form
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Simple validation
+                let valid = true;
+                
+                if (!email || !email.includes('@')) {
+                    document.getElementById('login-email-error').style.display = 'block';
+                    valid = false;
+                } else {
+                    document.getElementById('login-email-error').style.display = 'none';
+                }
+                
+                if (!password || password.length < 6) {
+                    document.getElementById('login-password-error').style.display = 'block';
+                    valid = false;
+                } else {
+                    document.getElementById('login-password-error').style.display = 'none';
+                }
+                
+                if (valid) {
+                    // Simulate login
+                    currentUser = {
+                        name: 'MoviePac User',
+                        email: email
+                    };
+                    
+                    localStorage.setItem('moviepac_user', JSON.stringify(currentUser));
+                    updateProfileInfo();
+                    showNotification('Logged in successfully');
+                    showScreen('home');
+                }
+            });
+            
+            // Signup form
+            document.getElementById('signup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                const confirm = document.getElementById('signup-confirm').value;
+                
+                // Simple validation
+                let valid = true;
+                
+                if (!name) {
+                    document.getElementById('signup-name-error').style.display = 'block';
+                    valid = false;
+                } else {
+                    document.getElementById('signup-name-error').style.display = 'none';
+                }
+                
+                if (!email || !email.includes('@')) {
+                    document.getElementById('signup-email-error').style.display = 'block';
+                    valid = false;
+                } else {
+                    document.getElementById('signup-email-error').style.display = 'none';
+                }
+                
+                if (!password || password.length < 6) {
+                    document.getElementById('signup-password-error').style.display = 'block';
+                    valid = false;
+                } else {
+                    document.getElementById('signup-password-error').style.display = 'none';
+                }
+                
+                if (password !== confirm) {
+                    document.getElementById('signup-confirm-error').style.display = 'block';
+                    valid = false;
+                } else {
+                    document.getElementById('signup-confirm-error').style.display = 'none';
+                }
+                
+                if (valid) {
+                    // Simulate signup
+                    currentUser = {
+                        name: name,
+                        email: email
+                    };
+                    
+                    localStorage.setItem('moviepac_user', JSON.stringify(currentUser));
+                    updateProfileInfo();
+                    showNotification('Account created successfully');
+                    showScreen('home');
+                }
+            });
+            
+            // Profile form
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('profile-name-input').value;
+                const email = document.getElementById('profile-email-input').value;
+                
+                if (currentUser) {
+                    currentUser.name = name;
+                    currentUser.email = email;
+                    localStorage.setItem('moviepac_user', JSON.stringify(currentUser));
+                    updateProfileInfo();
+                    showNotification('Profile updated successfully');
+                }
+            });
+            
+            // Simulate automatic updates
+            setInterval(() => {
+                // In a real app, this would fetch new movies from an API
+                console.log('Checking for new content...');
+            }, 60000); // Check every minute
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
